@@ -1,0 +1,8 @@
+{
+  "name": "Series Explainer Studio — মোবাইল বাংলা সিরিজ এক্সপ্লেনার",
+  "description": "ফ্রি AI ভিশন, বাংলা স্ক্রিপ্ট, টিটিএস ভয়েস প্রিভিউ এবং Termux অটোমেশন বান্ডেলসহ পূর্ণাঙ্গ সিরিজ এক্সপ্লেনেশন স্টুডিও।",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

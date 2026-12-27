@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>মোবাইল-ভিত্তিক সিরিজ এক্সপ্লেনেশন সিস্টেম — পূর্ণাঙ্গ প্রজেক্ট প্ল্যান</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Utilitarian · Technical Blueprint · compact answer-first hero · Hind Siliguri + IBM Plex Mono · Crisp White #FFFFFF + Cobalt #1D4ED8/#1E3A8A · 0px radius · single SVG pipeline diagram · open hairline layout */
+    :root {
+      --paper: #FFFFFF;
+      --ink: #0F172A;
+      --ink2: #1E293B;
+      --mute: #475569;
+      --hair: #CBD5E1;
+      --accent: #1D4ED8;
+      --accent-text: #1E3A8A;
+      --accent-tint: #EFF6FF;
+      --pad-x: clamp(24px, 8vw, 96px);
+      --font-body: 'Hind Siliguri', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding: 56px var(--pad-x) 84px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .col-full { grid-column: 1 / -1; }
+    .measure { max-width: 72ch; }
+
+    h1 {
+      font-size: clamp(32px, 4.8vw, 50px);
+      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+      text-wrap: pretty;
+      color: var(--ink);
+    }
+
+    .deck {
+      font-size: clamp(17px, 2vw, 19.5px);
+      line-height: 1.6;
+      color: var(--ink2);
+      max-width: 68ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      padding: 20px 0 24px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .stat-num {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 700;
+      color: var(--accent-text);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .stat-lbl {
+      font-size: 14px;
+      color: var(--mute);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .sec {
+      margin-top: 64px;
+    }
+
+    h2 {
+      font-size: clamp(23px, 2.8vw, 30px);
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hair);
+      text-wrap: pretty;
+    }
+
+    h3 {
+      font-size: 18.5px;
+      line-height: 1.4;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 22px 0 8px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      max-width: 72ch;
+      color: var(--ink2);
+    }
+
+    ul, ol {
+      margin: 8px 0 18px;
+      padding-left: 22px;
+      max-width: 72ch;
+      color: var(--ink2);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent-text);
+      background: var(--accent-tint);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+      margin-top: 12px;
+    }
+
+    .split-left { grid-column: 1 / 5; }
+    .split-right { grid-column: 5 / -1; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 16px;
+    }
+
+    .two-col > div {
+      border-top: 2px solid var(--hair);
+      padding-top: 14px;
+    }
+
+    .two-col > div.highlight-rule {
+      border-top-color: var(--accent);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      line-height: 1.5;
+      min-width: 560px;
+    }
+
+    th {
+      text-align: left;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+      border-bottom: 2px solid var(--ink);
+      padding: 10px 12px 10px 0;
+    }
+
+    td {
+      border-bottom: 1px solid var(--hair);
+      padding: 11px 12px 11px 0;
+      vertical-align: top;
+      color: var(--ink2);
+    }
+
+    .num {
+      white-space: nowrap;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    figure {
+      margin: 26px 0 28px;
+      padding: 0;
+    }
+
+    .fig-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+
+    figcaption {
+      font-size: 13.5px;
+      color: var(--mute);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .callout-band {
+      margin-inline: calc(-1 * var(--pad-x));
+      padding: 28px var(--pad-x);
+      background: var(--accent-tint);
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+      margin-top: 52px;
+    }
+
+    .callout-quote {
+      font-size: clamp(20px, 2.4vw, 26px);
+      line-height: 1.45;
+      font-weight: 600;
+      color: var(--accent-text);
+      max-width: 60ch;
+      margin: 0;
+    }
+
+    .formula {
+      font-size: 17px;
+      line-height: 1.7;
+      padding: 14px 0;
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+      margin: 14px 0 18px;
+      max-width: 68ch;
+      color: var(--ink);
+    }
+
+    .step-list {
+      list-style: none;
+      padding-left: 0;
+      counter-reset: step;
+      margin-top: 16px;
+    }
+
+    .step-list li {
+      position: relative;
+      padding-left: 44px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--hair);
+      counter-increment: step;
+    }
+
+    .step-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--paper);
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .step-list li:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    @media screen and (max-width: 720px) {
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-left, .split-right { grid-column: 1 / -1; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      *:not(.img-wrap) { overflow: visible !important; }
+      * { white-space: normal !important; }
+      section, .sec, .sec-s { margin-top: 32px !important; }
+      table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      tfoot { display: table-row-group; }
+      th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+      pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+      tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+      h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+      main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+      .hero-stats, .two-col, .split { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>মোবাইল-ভিত্তিক সিরিজ এক্সপ্লেনেশন সিস্টেমের পূর্ণাঙ্গ পরিকল্পনা</h1>
+      <p class="deck">৮ জিবি র‍্যামের Android ফোনে (Infinix NOTE Edge, Dimensity 7100, Android 16) কোনো কোডিং জ্ঞান ও <code>.env</code> ফাইল ছাড়াই ফ্রি API দিয়ে কোরিয়ান, তুর্কি বা ওয়েব সিরিজের পর্ব-ভিত্তিক বাংলা এক্সপ্লেনেশন ভিডিও তৈরির এ-টু-জেড রূপরেখা।</p>
+
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">৩টি ফাইল</div>
+          <div class="stat-lbl">মোট প্রজেক্ট ফাইল (AI Studio → GitHub → Termux)</div>
+        </div>
+        <div>
+          <div class="stat-num">৮ GB RAM</div>
+          <div class="stat-lbl">ভারী AI ক্লাউড API-তে, হালকা ভিডিও কাটিং ফোনে</div>
+        </div>
+        <div>
+          <div class="stat-num">১ পর্ব / ব্যাচ</div>
+          <div class="stat-lbl">একেক করে প্রসেস করে শেষে অটোমেটিক জোড়া</div>
+        </div>
+        <div>
+          <div class="stat-num">০টি .env</div>
+          <div class="stat-lbl">API কী সরাসরি ব্রাউজার <code>localStorage</code>-এ সেভ</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="sec">
+      <h2>কেন Termux + Chrome HTML হাইব্রিড পদ্ধতিটি সেরা</h2>
+      <p>শুধু একটি একক HTML ফাইল দিয়ে Chrome-এ ২–৩ গিগাবাইটের সিনেমা বা ১ ঘণ্টার পর্ব প্রসেস করলে ব্রাউজারের মেমরি লিমিটের কারণে ট্যাব ক্র্যাশ করে এবং <code>edge-tts</code>-এর মতো ফ্রি Python টুল সরাসরি ব্রাউজারে চলে না। আবার শুধু Termux কমান্ড লাইনে কাজ করা একজন নন-কোডারের জন্য কঠিন।</p>
+      <p>তাই আমরা <strong>Termux + FastAPI ব্যাকএন্ড</strong> এবং <strong>Chrome HTML ড্যাশবোর্ড</strong> একসাথে ব্যবহার করব। এতে Termux কোনো <code>.env</code> ছাড়াই শুধু ব্যাকগ্রাউন্ড ইঞ্জিন হিসেবে কাজ করবে, আর আপনি সবকিছু নিয়ন্ত্রণ করবেন ব্রাউজারের পরিচ্ছন্ন ড্যাশবোর্ড থেকে।</p>
+
+      <div class="two-col">
+        <div class="highlight-rule">
+          <h3>নিরাপত্তা ও API কী নীতি</h3>
+          <p>ড্যাশবোর্ডের Settings প্যানেলে আপনি একবার Gemini, Groq, TMDB বা ঐচ্ছিক ElevenLabs API কী বসিয়ে সেভ করবেন। সেটি আপনার ফোনের ব্রাউজার <code>localStorage</code>-এ থাকবে এবং কাজের সময় লোকাল <code>POST</code> রিকোয়েস্ট দিয়ে Termux-এ যাবে। GitHub রিপোজিটরিতে কখনোই কোনো কী যাবে না।</p>
+        </div>
+        <div>
+          <h3>কোড পরিচালনা (কোডিং ছাড়াই)</h3>
+          <p>Google AI Studio থেকে মাত্র ৩টি ফাইল (<code>requirements.txt</code>, <code>server.py</code>, <code>index.html</code>) বানিয়ে একটি <strong>Private GitHub</strong> রিপোজিটরিতে রাখবেন। Termux-এ একবার <code>git clone</code> করবেন এবং ভবিষ্যতে আপডেট এলে শুধু <code>git pull</code> লিখলেই নতুন ভার্সন চলে আসবে।</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>প্রয়োজনীয় সব টুল ও ফ্রি API-এর তালিকা</h2>
+      <p>সিস্টেমটির সবগুলো অংশ ওপেন-সোর্স অথবা স্থায়ী ফ্রি টিয়ারে চলে। প্রতিটি টুলের দায়িত্ব নিচে সাজানো হলো:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ধাপ / ভূমিকা</th>
+              <th>টুল / API</th>
+              <th>কাজ ও বাস্তব শর্ত</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>মূল হাব ও সার্ভার</td>
+              <td><code>Termux</code>, <code>Python</code>, <code>FastAPI</code>, <code>Uvicorn</code></td>
+              <td>ফোনে <code>http://127.0.0.1:8000</code> লোকাল সার্ভার চালাবে এবং ব্যাকগ্রাউন্ড থ্রেডে প্রসেস করবে।</td>
+            </tr>
+            <tr>
+              <td>ভিডিও ও অডিও প্রসেসিং</td>
+              <td><code>FFmpeg</code></td>
+              <td>অডিও বের করা, প্রতি ১০ সেকেন্ডে ফ্রেম কাটা, <code>-c copy</code> দিয়ে ক্লিপ কাটা এবং শেষে সব পর্ব জোড়া লাগানো।</td>
+            </tr>
+            <tr>
+              <td>ভিশন গ্রিড তৈরি</td>
+              <td><code>Pillow</code> (Python)</td>
+              <td>প্রতি ১৬টি ছোট ফ্রেমকে একটি ৪×৪ Contact Sheet ছবিতে সাজিয়ে কোণায় টাইমস্ট্যাম্প লিখবে।</td>
+            </tr>
+            <tr>
+              <td>স্ক্রিপ্ট ও অ্যাকশন দেখা</td>
+              <td><strong>Google Gemini API</strong> (ফ্রি টিয়ার)</td>
+              <td><code>Gemini 3.8 Flash</code> দিয়ে Contact Sheet দেখে অ্যাকশন লগ এবং বাংলা স্ক্রিপ্ট ও ক্লিপ টাইমস্ট্যাম্প তৈরি করবে।</td>
+            </tr>
+            <tr>
+              <td>বিকল্প LLM ও সাবটাইটেল</td>
+              <td><strong>Groq API</strong> / <strong>OpenRouter</strong></td>
+              <td>ভিডিওর সাথে <code>.srt</code> না থাকলে Groq Whisper API দিয়ে অডিও থেকে টেক্সট ও টাইমস্ট্যাম্প বের করবে; ব্যাকআপ হিসেবেও কাজে লাগবে।</td>
+            </tr>
+            <tr>
+              <td>বাংলা ভয়েস (ডিফল্ট)</td>
+              <td><code>edge-tts</code> (Python)</td>
+              <td>লগইন বা API কী ছাড়াই আনলিমিটেড ফ্রি বাংলা MP3 ভয়েস এবং অটোমেটিক <code>.srt</code>/<code>.vtt</code> সাবটাইটেল দেয়।</td>
+            </tr>
+            <tr>
+              <td>বাংলা ভয়েস (ঐচ্ছিক)</td>
+              <td><strong>ElevenLabs API</strong></td>
+              <td>ফ্রি প্ল্যানে মাসে ১০,০০০ ক্রেডিট (~১০ মিনিট), বাংলা শুধু <code>v3</code>/<code>v4</code> মডেলে; ফ্রি অডিওতে মনিটাইজেশন/কমার্শিয়াল অনুমতি নেই।</td>
+            </tr>
+            <tr>
+              <td>তথ্য ও YouTube লিংক</td>
+              <td><strong>TMDB API</strong> ও <code>yt-dlp</code></td>
+              <td>TMDB থেকে পোস্টার ও প্লট আনবে; YouTube লিংক হলে <code>--download-sections</code> দিয়ে শুধু ছোট ক্লিপ নামাবে।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>একটি পর্ব থেকে চূড়ান্ত ভিডিও: পুরো পাইপলাইন</h2>
+      <p>সিস্টেমের সবচেয়ে বড় শক্তি হলো <strong>সাবটাইটেল + ভিশন অ্যাকশন ম্যাচিং</strong>। এতে শুধু ডায়লগ নয়, বরং কে দৌড়াচ্ছে, খাচ্ছে, কাঁদছে বা ফোনে কথা বলছে—সেই নীরব দৃশ্যগুলোও কথার সাথে মিলিয়ে ক্লিপ হিসেবে বসানো যাবে।</p>
+
+      <figure>
+        <div class="fig-title">প্রতিটি পর্ব ৮টি স্বয়ংক্রিয় ধাপে প্রসেস হয়ে ছোট রিক্যাপে রূপান্তরিত হয়</div>
+        <svg viewBox="0 0 700 268" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="পর্ব-ভিত্তিক এক্সপ্লেনেশন পাইপলাইন ডায়াগ্রাম">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+
+          <!-- Row 1 -->
+          <rect x="16" y="20" width="144" height="72" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <text x="88" y="48" text-anchor="middle" font-size="14" font-weight="600" fill="#0F172A">১. ফাইল নির্বাচন</text>
+          <text x="88" y="70" text-anchor="middle" font-size="12.5" fill="#475569">/sdcard/Download</text>
+
+          <line x1="162" y1="56" x2="188" y2="56" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="192" y="20" width="144" height="72" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <text x="264" y="48" text-anchor="middle" font-size="14" font-weight="600" fill="#0F172A">২. অডিও ও ফ্রেম</text>
+          <text x="264" y="70" text-anchor="middle" font-size="12.5" fill="#475569">FFmpeg (১০ সে. গ্যাপ)</text>
+
+          <line x1="338" y1="56" x2="364" y2="56" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="368" y="20" width="144" height="72" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <text x="440" y="48" text-anchor="middle" font-size="14" font-weight="600" fill="#0F172A">৩. ৪×৪ গ্রিড তৈরি</text>
+          <text x="440" y="70" text-anchor="middle" font-size="12.5" fill="#475569">Contact Sheet + সময়</text>
+
+          <line x1="514" y1="56" x2="540" y2="56" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="544" y="20" width="140" height="72" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+          <text x="614" y="48" text-anchor="middle" font-size="14" font-weight="600" fill="#1E3A8A">৪. Gemini Vision</text>
+          <text x="614" y="70" text-anchor="middle" font-size="12.5" fill="#1E3A8A">অ্যাকশন JSON তৈরি</text>
+
+          <!-- Connector down -->
+          <path d="M 614 94 L 614 130 L 88 130 L 88 158" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arr)"/>
+
+          <!-- Row 2 -->
+          <rect x="16" y="164" width="144" height="72" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+          <text x="88" y="192" text-anchor="middle" font-size="14" font-weight="600" fill="#1E3A8A">৫. স্ক্রিপ্ট ও ম্যাচিং</text>
+          <text x="88" y="214" text-anchor="middle" font-size="12.5" fill="#1E3A8A">সাবটাইটেল + অ্যাকশন</text>
+
+          <line x1="162" y1="200" x2="188" y2="200" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="192" y="164" width="144" height="72" rx="10" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+          <text x="264" y="192" text-anchor="middle" font-size="14" font-weight="600" fill="#0F172A">৬. রিভিউ পজ</text>
+          <text x="264" y="214" text-anchor="middle" font-size="12.5" fill="#475569">Approve &amp; Render</text>
+
+          <line x1="338" y1="200" x2="364" y2="200" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="368" y="164" width="144" height="72" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <text x="440" y="192" text-anchor="middle" font-size="14" font-weight="600" fill="#0F172A">৭. ভয়েস ও কাট</text>
+          <text x="440" y="214" text-anchor="middle" font-size="12.5" fill="#475569">edge-tts + FFmpeg</text>
+
+          <line x1="514" y1="200" x2="540" y2="200" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="544" y="164" width="140" height="72" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <text x="614" y="192" text-anchor="middle" font-size="14" font-weight="600" fill="#0F172A">৮. আউটপুট ও ক্লিন</text>
+          <text x="614" y="214" text-anchor="middle" font-size="12.5" fill="#475569">ep01_recap.mp4</text>
+        </svg>
+        <figcaption>হালকা ৩২০px JPEG ফ্রেম দিয়ে ৪×৪ গ্রিড বানিয়ে পাঠানোয় ৬০ মিনিটের পর্বে মাত্র ~২২টি ফ্রি Vision API রিকোয়েস্টেই পুরো দৃশ্যপট বিশ্লেষণ হয়ে যায়।</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec">
+      <h2>পর্ব ক্যালকুলেটর ও সময় বণ্টনের নিয়ম</h2>
+      <p>ড্যাশবোর্ডে একটি বিল্ট-ইন ক্যালকুলেটর থাকবে, যা সিরিজের মোট পর্ব সংখ্যা ও চূড়ান্ত ভিডিওর দৈর্ঘ্য অনুযায়ী প্রতিটি পর্বের জন্য স্বয়ংক্রিয়ভাবে লক্ষ্য ঠিক করে দেবে। AI-কে ঠিক এই সীমাটি প্রম্পটে পাস করা হবে যাতে কোনো পর্ব অতিরিক্ত লম্বা বা ছোট না হয়ে যায়।</p>
+
+      <div class="formula">
+        প্রতি পর্বের লক্ষ্য সময় (সেকেন্ড) = <var>T</var><sub>মোট</sub> ÷ <var>N</var><sub>পর্ব</sub> &nbsp;|&nbsp;
+        আনুমানিক বাংলা শব্দ = প্রতি মিনিট × <strong>১৩৫ শব্দ</strong> &nbsp;|&nbsp;
+        প্রয়োজনীয় ক্লিপ = পর্বের সময় ÷ গড় ক্লিপ দৈর্ঘ্য (<strong>৩–৪ সেকেন্ড</strong>)
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>সিরিজের ধরন (উদাহরণ)</th>
+              <th>মোট পর্ব × দৈর্ঘ্য</th>
+              <th>টার্গেট ভিডিও</th>
+              <th>প্রতি পর্ব থেকে সময় ও ক্লিপ</th>
+              <th>প্রতি পর্বে বাংলা শব্দ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>মিনি ওয়েব সিরিজ</td>
+              <td class="num">১০ × ৪৫ মি.</td>
+              <td class="num">২০ মি.</td>
+              <td class="num">২ মি. ০ সে. (~৩৪ ক্লিপ)</td>
+              <td class="num">~২৭০ শব্দ</td>
+            </tr>
+            <tr>
+              <td>K-Drama (স্ট্যান্ডার্ড)</td>
+              <td class="num">১৬ × ৬০ মি.</td>
+              <td class="num">৩০ মি.</td>
+              <td class="num">১ মি. ৫২ সে. (~৩২ ক্লিপ)</td>
+              <td class="num">~২৫৩ শব্দ</td>
+            </tr>
+            <tr>
+              <td>তুর্কি / বড় ড্রামা</td>
+              <td class="num">২৪ × ৫০ মি.</td>
+              <td class="num">৩৫ মি.</td>
+              <td class="num">১ মি. ২৭ সে. (~২৯ ক্লিপ)</td>
+              <td class="num">~১৯৭ শব্দ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>প্রতিটি পর্বের ভেতরে গল্পের ভারসাম্য ধরে রাখতে সময় বণ্টন হবে: <strong>শুরু ও সেটআপ ২৫%</strong>, <strong>মূল ঘটনা ও অ্যাকশন ৫০%</strong>, এবং <strong>টুইস্ট ও সমাপ্তি ২৫%</strong>। এতে প্রতিটি পর্বের শেষে দর্শকের আগ্রহ ধরে রাখা সহজ হবে।</p>
+    </section>
+
+    <section class="sec">
+      <h2>ইনপুট সোর্স: কোন লিংক কাজ করবে আর কোনটি করবে না</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>সোর্সের ধরন</th>
+              <th>সাপোর্ট স্ট্যাটাস</th>
+              <th>কাজের পদ্ধতি</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ফোনের স্টোরেজ (<code>/sdcard/Download</code>)</td>
+              <td><strong>পূর্ণ সাপোর্ট (প্রধান পথ)</strong></td>
+              <td>কোনো আপলোড বা ডাবল কপি ছাড়াই Termux থেকে সরাসরি ফাইল পাথ রিড করে কাজ করে।</td>
+            </tr>
+            <tr>
+              <td>YouTube লিংক (পাবলিক ভিডিও/ট্রেইলার)</td>
+              <td><strong>সাপোর্টেড</strong></td>
+              <td><code>yt-dlp</code> দিয়ে আগে শুধু সাবটাইটেল আনে, তারপর প্রয়োজনীয় ৩–৬ সেকেন্ডের ক্লিপ কাটে।</td>
+            </tr>
+            <tr>
+              <td>Google Drive পাবলিক লিংক</td>
+              <td><strong>শর্তসাপেক্ষে</strong></td>
+              <td><code>gdown</code> দিয়ে নামানো যায়, তবে বড় ফাইলে কোটা এরর ও পুরো ফাইল নামানোর সময় লাগে।</td>
+            </tr>
+            <tr>
+              <td>Netflix / Prime / Chorki / Hoichoi</td>
+              <td><strong>সম্ভব নয় (DRM লক)</strong></td>
+              <td>DRM এনক্রিপশন থাকায় সরাসরি লিংক থেকে ক্লিপ নেওয়া যায় না; বিকল্প হিসেবে TMDB + YouTube ট্রেইলার ব্যবহার করুন।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="callout-band">
+      <p class="callout-quote">একবারে ১০০% অন্ধ অটোমেশনের বদলে ড্যাশবোর্ডে একটি ২ মিনিটের “রিভিউ ও অ্যাপ্রুভ” ধাপ রাখলে বাংলা বানান, বিদেশি নামের উচ্চারণ এবং দৃশ্যের সিঙ্ক অনেক বেশি নিখুঁত হয়।</p>
+    </div>
+
+    <section class="sec">
+      <h2>গুরুত্বপূর্ণ কারিগরি ও নিরাপত্তা নিয়মাবলি</h2>
+      <ul>
+        <li><strong>ফোনের স্ক্রিন ও ব্যাকগ্রাউন্ড সুরক্ষা:</strong> HTML-এ <code>Screen Wake Lock API</code> থাকবে যাতে প্রসেস চলাকালীন Chrome স্ক্রিন বন্ধ না করে, এবং Termux-এ <code>termux-wake-lock</code> ও Android ব্যাটারি সেটিংসে <code>Unrestricted</code> চালু থাকবে।</li>
+        <li><strong>অটো ক্লিনআপ (স্টোরেজ বাঁচানো):</strong> প্রতিটি পর্ব রেন্ডার হয়ে <code>epXX_recap.mp4</code> তৈরি হওয়ার পর সেই পর্বের সব অস্থায়ী ফ্রেম, Contact Sheet ও ছোট ক্লিপ ফোল্ডার স্বয়ংক্রিয়ভাবে মুছে ফেলা হবে।</li>
+        <li><strong>বাংলা সাবটাইটেল ভেঙে যাওয়া রোধ:</strong> Termux-এর FFmpeg সরাসরি ভিডিওতে বাংলা <code>.srt</code> বার্ন করলে অনেক সময় যুক্তাক্ষর ভেঙে যায়। তাই সিস্টেমটি ফাইনাল MP4-এর পাশাপাশি আলাদা <code>.srt</code> ফাইল সেভ করে রাখবে, যাতে প্রয়োজনে CapCut-এ পরিষ্কার বাংলা ফন্টে সাবটাইটেল বসানো যায়।</li>
+        <li><strong>কপিরাইট সতর্কতা ফিল্টার:</strong> ক্লিপ কাটার সময় মূল সিনেমার অডিও মিউট (বা ৫–১০% ভলিউম), প্রতিটি ক্লিপ ৩–৫ সেকেন্ডের মধ্যে সীমাবদ্ধ রাখা এবং হালকা জুম/ক্রপ যোগ করার অপশন ড্যাশবোর্ডে টগল হিসেবে থাকবে।</li>
+        <li><strong>সার্ভার রেন্ডার প্রোফাইল:</strong> ৮ জিবি র‍্যাম ও তাপ নিয়ন্ত্রণের জন্য FFmpeg-এ <code>720p</code>/<code>1080p</code> এবং <code>-preset ultrafast</code> ব্যবহার করা হবে।</li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2>ধাপে ধাপে বাস্তবায়নের রোডম্যাপ</h2>
+      <ol class="step-list">
+        <li><strong>AI Studio-তে ৩টি ফাইল জেনারেট:</strong> পরবর্তী ধাপে তৈরি করা মাস্টার প্রম্পটটি Google AI Studio-তে পেস্ট করে <code>requirements.txt</code>, <code>server.py</code> এবং <code>index.html</code> ফাইল ৩টি তৈরি করে নিন।</li>
+        <li><strong>Private GitHub রিপোজিটরি তৈরি:</strong> GitHub-এ একটি Private Repo খুলে ওই ৩টি ফাইল আপলোড করুন।</li>
+        <li><strong>Termux-এ একবার সেটআপ:</strong> Termux-এ স্টোরেজ পারমিশন (<code>termux-setup-storage</code>), <code>python</code>, <code>ffmpeg</code>, <code>git</code> ইনস্টল করে <code>git clone</code> ও <code>pip install -r requirements.txt</code> চালান।</li>
+        <li><strong>ড্যাশবোর্ডে API কী সংরক্ষণ:</strong> <code>python server.py</code> চালু করে Chrome-এ <code>http://127.0.0.1:8000</code> ওপেন করুন এবং Settings-এ আপনার Gemini / Groq / TMDB কী সেভ করুন।</li>
+        <li><strong>টেস্ট রান (১টি ছোট পর্ব):</strong> প্রথমে পুরো ১৬ পর্ব নয়, মাত্র ১টি পর্ব দিয়ে টেস্ট করুন—স্ক্রিপ্ট রিভিউ করে <code>Approve &amp; Render</code> চাপুন এবং আউটপুট ভিডিও যাচাই করুন।</li>
+        <li><strong>টিউনিং ও ফাইনাল মার্জ:</strong> কোনো ছোট এরর এলে তা AI Studio-তে দিয়ে কোড আপডেট করে GitHub-এ রিপ্লেস করুন ও Termux-এ <code>git pull</code> দিন। এরপর সবগুলো পর্ব তৈরি করে ড্যাশবোর্ডের <strong>Merge All Episodes</strong> বাটনে এক ক্লিকে ফাইনাল সিরিজ রিক্যাপ তৈরি করুন।</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
